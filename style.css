@@ -1,3 +1,4 @@
+/* ROOT VARIABLES */
 :root {
   --bg-black: #0a0a0c;
   --bg-darker: #050507;
@@ -15,12 +16,12 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, .brand-logo {
+h1, h2, h3, h4, h5, .brand-logo {
   font-family: 'Syne', sans-serif;
   font-weight: 800;
 }
 
-
+/* NAVBAR - GLASS EFFECT */
 .glass-nav {
   background: rgba(10, 10, 12, 0.85);
   backdrop-filter: blur(12px);
@@ -50,7 +51,7 @@ h1, h2, h3, .brand-logo {
   text-shadow: 0 0 8px var(--aura-cyan);
 }
 
-
+/* BUTTONS */
 .btn-aura {
   background: linear-gradient(45deg, var(--aura-purple), var(--aura-cyan));
   color: #fff;
@@ -85,6 +86,7 @@ h1, h2, h3, .brand-logo {
   box-shadow: 0 0 15px var(--aura-cyan);
 }
 
+/* HERO SECTION */
 .hero-section {
   height: 90vh;
   background: linear-gradient(180deg, rgba(10,10,12,0.4) 0%, var(--bg-black) 100%), 
@@ -95,10 +97,6 @@ h1, h2, h3, .brand-logo {
   font-size: clamp(2.75rem, 6vw, 4rem);
   letter-spacing: 3px;
   line-height: 1.1;
-}
-
-.hero-subtitle {
-  font-size: clamp(1rem, 1.8vw, 1.2rem);
 }
 
 .hero-title span {
@@ -117,47 +115,9 @@ h1, h2, h3, .brand-logo {
   border-radius: 20px;
 }
 
-
-.bg-darker {
-  background-color: var(--bg-darker);
-}
-
-.section-title {
-  font-size: clamp(2rem, 4vw, 2.5rem);
-  line-height: 1.2;
-}
-
-.about-card p,
-.service-card p,
-.contact-info p,
-.car-specs {
-  font-size: 0.95rem;
-}
-
-.stat-box h3 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-.stat-box p {
-  font-size: 0.85rem;
-}
-
-.car-card .card-title {
-  font-size: 1.25rem;
-}
-
-.car-card .price {
-  font-size: 1.5rem;
-}
-
-.service-card h4 {
-  font-size: 1.2rem;
-}
-
-.service-icon {
-  font-size: 2.5rem;
-}
-
+/* CARDS & COMPONENTS */
+.bg-darker { background-color: var(--bg-darker); }
+.bg-purple { background-color: var(--aura-purple); }
 
 .about-card, .service-card, .car-card, .glass-card {
   background: rgba(255, 255, 255, 0.03);
@@ -177,14 +137,7 @@ h1, h2, h3, .brand-logo {
   box-shadow: 0 10px 30px rgba(138, 43, 226, 0.2);
 }
 
-.car-card img {
-  height: 220px;
-  object-fit: cover;
-}
-
-.bg-purple {
-  background-color: var(--aura-purple);
-}
+.car-card img { height: 220px; object-fit: cover; }
 
 .stat-box {
   background: rgba(255, 255, 255, 0.02);
@@ -193,12 +146,9 @@ h1, h2, h3, .brand-logo {
   border-left: 3px solid var(--aura-cyan);
 }
 
-.service-icon {
-  font-size: 2.5rem;
-  color: var(--aura-cyan);
-}
+.service-icon { font-size: 2.5rem; color: var(--aura-cyan); }
 
-
+/* FORMS & FILTERS */
 .aura-input {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -214,7 +164,14 @@ h1, h2, h3, .brand-logo {
   color: #fff;
 }
 
+/* Active Filter Highlight */
+#fleetFilters .btn-aura-outline.active-filter {
+  background: var(--aura-cyan);
+  color: #000;
+  box-shadow: 0 0 15px var(--aura-cyan);
+}
 
+/* MODAL */
 .glass-modal {
   background: rgba(15, 15, 20, 0.95);
   border: 1px solid var(--aura-purple);
@@ -222,85 +179,12 @@ h1, h2, h3, .brand-logo {
   border-radius: 16px;
 }
 
-img {
-  max-width: 100%;
-}
-
+/* RESPONSIVE */
 @media (max-width: 991.98px) {
-  .navbar-menu {
-    padding-top: 1rem;
-  }
-
-  .navbar .btn-aura {
-    display: inline-block;
-    margin-top: 0.75rem;
-    margin-bottom: 1rem;
-  }
-
-  .hero-section {
-    min-height: 78vh;
-    height: auto;
-    padding: 7rem 0 5rem;
-  }
+  .hero-section { min-height: 78vh; height: auto; padding: 7rem 0 5rem; }
 }
 
 @media (max-width: 575.98px) {
-  .brand-logo {
-    font-size: 1.35rem;
-    letter-spacing: 1px;
-  }
-
-  .hero-section {
-    min-height: 75vh;
-    padding: 5rem 0 4rem;
-  }
-
-  .hero-title {
-    font-size: clamp(1.8rem, 8vw, 2.8rem);
-    letter-spacing: 1px;
-    line-height: 1.1;
-    max-width: 100%;
-    overflow-wrap: normal;
-    word-break: normal;
-  }
-
-  .hero-subtitle {
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-
-  .hero-section .btn {
-    display: block;
-    width: 100%;
-    margin: 0 0 0.75rem !important;
-  }
-
-  .section-title {
-    font-size: clamp(1.8rem, 8vw, 2.35rem);
-  }
-
-  .about-card,
-  .service-card,
-  .glass-card {
-    padding: 1.25rem !important;
-  }
-
-  .car-card img {
-    height: 190px;
-  }
-
-  .car-card .btn {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-    font-size: 0.85rem;
-  }
-
-  .modal-dialog {
-    margin: 0.75rem;
-  }
-
-  #contact > .container > .row {
-    margin-left: 0;
-    margin-right: 0;
-  }
+  .hero-title { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+  .car-card img { height: 190px; }
 }
