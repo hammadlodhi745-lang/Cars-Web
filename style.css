@@ -1,160 +1,119 @@
-/* ROOT VARIABLES */
 :root {
   --bg-black: #0a0a0c;
   --bg-darker: #050507;
   --aura-purple: #8a2be2;
   --aura-cyan: #00f0ff;
   --text-main: #f1f1f1;
+  --text-secondary: #a0a0a0;
+  --glass: rgba(255, 255, 255, 0.05);
+  --border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 body {
   background-color: var(--bg-black);
   color: var(--text-main);
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
+  margin: 0;
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, .brand-logo {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-}
+h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; font-weight: 800; }
 
-/* NAVBAR - GLASS EFFECT */
+
 .glass-nav {
-  background: rgba(10, 10, 12, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 10, 12, 0.95);
+  backdrop-filter: blur(15px);
+  border-bottom: var(--border);
+  padding: 15px 0;
 }
 
-.brand-logo {
-  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
-  letter-spacing: 2px;
-  color: #fff;
-}
-
-.brand-logo span {
-  color: var(--aura-cyan);
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
-}
+.brand-logo { font-size: 1.5rem; letter-spacing: 2px; color: #fff; text-decoration: none; }
+.brand-logo span { color: var(--aura-cyan); }
 
 .nav-link {
-  color: #a0a0a0 !important;
-  font-size: 0.95rem;
+  color: var(--text-secondary) !important;
   font-weight: 500;
   transition: 0.3s;
+  padding: 10px 15px !important;
 }
 
-.nav-link:hover, .nav-link.active {
-  color: #fff !important;
-  text-shadow: 0 0 8px var(--aura-cyan);
+
+.nav-link.active {
+  color: var(--aura-cyan) !important;
+  text-shadow: 0 0 10px var(--aura-cyan);
 }
 
-/* BUTTONS */
+.nav-link:hover { color: #fff !important; }
+
+
 .btn-aura {
   background: linear-gradient(45deg, var(--aura-purple), var(--aura-cyan));
   color: #fff;
   border: none;
-  font-size: 0.95rem;
-  font-weight: 600;
   border-radius: 30px;
-  padding: 10px 24px;
-  box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
-  transition: all 0.3s ease;
+  padding: 10px 25px;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .btn-aura:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
   color: #fff;
 }
 
 .btn-aura-outline {
   border: 1px solid var(--aura-cyan);
   color: var(--aura-cyan);
-  font-size: 0.95rem;
-  border-radius: 30px;
-  padding: 10px 24px;
   background: transparent;
+  border-radius: 30px;
+  padding: 8px 20px;
   transition: 0.3s;
 }
 
-.btn-aura-outline:hover {
+.btn-aura-outline:hover, .btn-aura-outline.active-filter {
   background: var(--aura-cyan);
   color: #000;
   box-shadow: 0 0 15px var(--aura-cyan);
 }
 
-/* HERO SECTION */
+
 .hero-section {
-  height: 90vh;
-  background: linear-gradient(180deg, rgba(10,10,12,0.4) 0%, var(--bg-black) 100%), 
-              url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(rgba(10,10,12,0.6), rgba(10,10,12,0.9)), 
+              url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1920&q=80') center/cover;
 }
 
-.hero-title {
-  font-size: clamp(2.75rem, 6vw, 4rem);
-  letter-spacing: 3px;
-  line-height: 1.1;
-}
+.hero-title { font-size: clamp(3rem, 8vw, 5rem); letter-spacing: 2px; }
+.hero-title span { background: linear-gradient(90deg, var(--aura-cyan), var(--aura-purple)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-.hero-title span {
-  background: linear-gradient(45deg, var(--aura-cyan), var(--aura-purple));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 
-.aura-badge {
-  background: rgba(138, 43, 226, 0.2);
-  border: 1px solid var(--aura-purple);
-  color: var(--aura-cyan);
-  font-size: 0.8rem;
-  padding: 8px 16px;
+.bg-darker { background-color: var(--bg-darker); }
+.about-card, .car-card, .service-card, .glass-card {
+  background: var(--glass);
+  border: var(--border);
+  backdrop-filter: blur(10px);
   border-radius: 20px;
 }
 
-/* CARDS & COMPONENTS */
-.bg-darker { background-color: var(--bg-darker); }
-.bg-purple { background-color: var(--aura-purple); }
-
-.about-card, .service-card, .car-card, .glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-}
-
-.car-card {
-  border-radius: 16px;
-  overflow: hidden;
-  transition: 0.4s ease;
-}
-
-.car-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--aura-purple);
-  box-shadow: 0 10px 30px rgba(138, 43, 226, 0.2);
-}
-
+.car-card { transition: 0.4s; overflow: hidden; }
+.car-card:hover { transform: translateY(-10px); border-color: var(--aura-purple); }
 .car-card img { height: 220px; object-fit: cover; }
 
-.stat-box {
-  background: rgba(255, 255, 255, 0.02);
-  padding: 15px;
-  border-radius: 12px;
-  border-left: 3px solid var(--aura-cyan);
-}
 
-.service-icon { font-size: 2.5rem; color: var(--aura-cyan); }
-
-/* FORMS & FILTERS */
 .aura-input {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #fff;
   border-radius: 10px;
   padding: 12px;
+}
+
+.aura-input::placeholder {
+  color: rgba(160, 220, 225, 0.7);
+  opacity: 1;
 }
 
 .aura-input:focus {
@@ -164,27 +123,14 @@ h1, h2, h3, h4, h5, .brand-logo {
   color: #fff;
 }
 
-/* Active Filter Highlight */
-#fleetFilters .btn-aura-outline.active-filter {
-  background: var(--aura-cyan);
-  color: #000;
-  box-shadow: 0 0 15px var(--aura-cyan);
-}
 
-/* MODAL */
 .glass-modal {
-  background: rgba(15, 15, 20, 0.95);
+  background: #1a1a1e;
   border: 1px solid var(--aura-purple);
-  backdrop-filter: blur(20px);
-  border-radius: 16px;
+  border-radius: 20px;
 }
 
-/* RESPONSIVE */
-@media (max-width: 991.98px) {
-  .hero-section { min-height: 78vh; height: auto; padding: 7rem 0 5rem; }
-}
-
-@media (max-width: 575.98px) {
-  .hero-title { font-size: clamp(1.8rem, 8vw, 2.8rem); }
-  .car-card img { height: 190px; }
+@media (max-width: 991px) {
+  .hero-title { font-size: 3rem; }
+  .navbar-collapse { background: rgba(0,0,0,0.9); padding: 20px; border-radius: 10px; }
 }

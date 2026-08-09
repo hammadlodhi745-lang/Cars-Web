@@ -5,22 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AURA MOTORS | Luxury & Performance</title>
 
-  <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   
-  <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
-<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="80">
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100">
 
-  <!-- NAVBAR -->
   <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
     <div class="container">
-      <a class="navbar-brand brand-logo" href="#">AURA <span>MOTORS</span></a>
+      <a class="navbar-brand brand-logo" href="#hero">AURA <span>MOTORS</span></a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -37,7 +32,6 @@
     </div>
   </nav>
 
-  <!-- HERO SECTION -->
   <section id="hero" class="hero-section d-flex align-items-center">
     <div class="container text-center">
       <span class="badge aura-badge mb-3">Next-Gen Luxury Mobility</span>
@@ -50,7 +44,6 @@
     </div>
   </section>
 
-  <!-- ABOUT SECTION -->
   <section id="about" class="py-5">
     <div class="container py-5">
       <div class="row align-items-center">
@@ -86,14 +79,12 @@
     </div>
   </section>
 
-  <!-- SHOWROOM SECTION -->
   <section id="showroom" class="py-5 bg-darker">
     <div class="container py-5">
       <div class="text-center mb-4">
         <h2 class="section-title text-white">The Stealth Fleet</h2>
         <p class="text-secondary">Explore our curated collection of luxury and hyper performance vehicles.</p>
         
-        <!-- Filter Buttons -->
         <div class="d-flex justify-content-center gap-2 flex-wrap mt-4" id="fleetFilters">
           <button class="btn btn-aura-outline btn-sm active-filter" data-filter="all">All Models</button>
           <button class="btn btn-aura-outline btn-sm" data-filter="electric">Electric</button>
@@ -103,7 +94,6 @@
       </div>
 
       <div class="row g-4 mt-2">
-        <!-- Car 1 -->
         <div class="col-md-6 col-lg-4 car-item" data-category="electric">
           <div class="card car-card h-100">
             <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Aura GT">
@@ -120,7 +110,6 @@
           </div>
         </div>
 
-        <!-- Car 2 -->
         <div class="col-md-6 col-lg-4 car-item" data-category="v8">
           <div class="card car-card h-100">
             <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Aura Phantom">
@@ -137,7 +126,6 @@
           </div>
         </div>
 
-        <!-- Car 3 -->
         <div class="col-md-6 col-lg-4 car-item" data-category="hybrid">
           <div class="card car-card h-100">
             <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Aura Cyber">
@@ -157,7 +145,6 @@
     </div>
   </section>
 
-  <!-- SERVICES SECTION -->
   <section id="services" class="py-5">
     <div class="container py-5">
       <div class="text-center mb-5">
@@ -191,7 +178,6 @@
     </div>
   </section>
 
-  <!-- CONTACT SECTION -->
   <section id="contact" class="py-5 bg-darker">
     <div class="container py-5">
       <div class="row g-5">
@@ -208,16 +194,16 @@
           <form id="contactForm" class="p-4 rounded-4 glass-card">
             <div class="row g-3">
               <div class="col-md-6">
-                <input type="text" class="form-control aura-input" placeholder="Your Name" required />
+                <input type="text" class="form-control aura-input" placeholder="Enter your name" required />
               </div>
               <div class="col-md-6">
-                <input type="email" class="form-control aura-input" placeholder="Your Email" required />
+                <input type="email" class="form-control aura-input" placeholder="Enter your email" required />
               </div>
               <div class="col-12">
-                <input type="text" class="form-control aura-input" placeholder="Subject" />
+                <input type="text" class="form-control aura-input" placeholder="How can we assist you?" />
               </div>
               <div class="col-12">
-                <textarea class="form-control aura-input" rows="4" placeholder="Your Message" required></textarea>
+                <textarea class="form-control aura-input" rows="4" placeholder="Write your message here" required></textarea>
               </div>
               <div class="col-12">
                 <button type="submit" class="btn btn-aura w-100">Send Message</button>
@@ -229,12 +215,10 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="py-4 border-top border-secondary text-center text-secondary">
     <p class="mb-0">&copy; 2026 AURA MOTORS. All Rights Reserved. Designed with Dark Elegance.</p>
   </footer>
 
-  <!-- BOOKING MODAL -->
   <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content glass-modal text-white">
@@ -246,7 +230,7 @@
           <form id="bookingForm">
             <div class="mb-3">
               <label class="form-label">Selected Car</label>
-              <input type="text" id="modalCarName" class="form-control aura-input" readonly value="Aura Spectre GT">
+              <input type="text" id="modalCarName" class="form-control aura-input" placeholder="Selected Car" readonly value="Aura Spectre GT">
             </div>
             <div class="mb-3">
               <label class="form-label">Full Name</label>
@@ -270,7 +254,7 @@
     </div>
   </div>
 
- 
+  
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="index.js"></script>
 </body>
