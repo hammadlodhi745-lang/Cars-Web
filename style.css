@@ -17,6 +17,14 @@ body {
   overflow-x: hidden;
 }
 
+section {
+  scroll-margin-top: 85px;
+}
+
+img {
+  max-width: 100%;
+}
+
 h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; font-weight: 800; }
 
 
@@ -25,6 +33,7 @@ h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; font-weight: 800; }
   backdrop-filter: blur(15px);
   border-bottom: var(--border);
   padding: 15px 0;
+  z-index: 1030;
 }
 
 .brand-logo { font-size: 1.5rem; letter-spacing: 2px; color: #fff; text-decoration: none; }
@@ -44,6 +53,15 @@ h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; font-weight: 800; }
 }
 
 .nav-link:hover { color: #fff !important; }
+
+.navbar-toggler {
+  border-color: rgba(0, 240, 255, 0.5);
+  padding: 7px 10px;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.2);
+}
 
 
 .btn-aura {
@@ -79,15 +97,28 @@ h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; font-weight: 800; }
 
 
 .hero-section {
-  height: 100vh;
+  min-height: 100vh;
+  padding: 110px 0 70px;
   display: flex;
   align-items: center;
   background: linear-gradient(rgba(10,10,12,0.6), rgba(10,10,12,0.9)), 
               url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1920&q=80') center/cover;
 }
 
-.hero-title { font-size: clamp(3rem, 8vw, 5rem); letter-spacing: 2px; }
+.hero-section > .container {
+  min-width: 0;
+}
+
+.hero-title {
+  max-width: 100%;
+  font-size: clamp(1.5rem, 4vw, 4.5rem);
+  letter-spacing: 2px;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
 .hero-title span { background: linear-gradient(90deg, var(--aura-cyan), var(--aura-purple)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-title .hero-label { white-space: nowrap; background: none; -webkit-text-fill-color: currentColor; }
 
 
 .bg-darker { background-color: var(--bg-darker); }
@@ -131,6 +162,161 @@ h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; font-weight: 800; }
 }
 
 @media (max-width: 991px) {
-  .hero-title { font-size: 3rem; }
-  .navbar-collapse { background: rgba(0,0,0,0.9); padding: 20px; border-radius: 10px; }
+  .glass-nav {
+    padding: 10px 0;
+  }
+
+  .navbar-collapse {
+    background: rgba(5, 5, 7, 0.98);
+    border: var(--border);
+    border-radius: 14px;
+    margin-top: 12px;
+    padding: 12px;
+  }
+
+  .navbar-menu {
+    margin-bottom: 8px !important;
+  }
+
+  .nav-link {
+    border-radius: 8px;
+    padding: 11px 12px !important;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: rgba(0, 240, 255, 0.08);
+  }
+
+  .navbar-collapse > .btn-aura {
+    display: block;
+    margin: 8px 0 0 !important;
+    text-align: center;
+  }
+
+  .hero-section {
+    min-height: 720px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 4vw, 4rem);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .about-card,
+  .service-card,
+  .glass-card,
+  .car-card {
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 575px) {
+  .container {
+    width: calc(100% - 32px);
+    max-width: 540px;
+  }
+
+  .brand-logo {
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-section {
+    min-height: 650px;
+    padding: 105px 0 55px;
+  }
+
+  .hero-title {
+    font-size: clamp(0.9rem, 4vw, 3.2rem);
+    line-height: 1.05;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .hero-section .btn-lg {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px !important;
+  }
+
+  .py-5 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .about-card,
+  .service-card,
+  form.glass-card {
+    padding: 1.25rem !important;
+  }
+
+  .stat-box {
+    padding: 10px;
+  }
+
+  .stat-box h3 {
+    font-size: 1.4rem;
+  }
+
+  .stat-box p,
+  .car-specs,
+  footer p {
+    font-size: 0.78rem;
+  }
+
+  .car-card img {
+    height: 190px;
+  }
+
+  #fleetFilters {
+    gap: 8px !important;
+  }
+
+  #fleetFilters .btn {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 120px;
+  }
+
+  .contact-info p {
+    overflow-wrap: anywhere;
+  }
+
+  .modal-dialog {
+    margin: 0.75rem;
+  }
+
+  .modal-header-title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 24px);
+    max-width: 540px;
+  }
+
+  .brand-logo {
+    font-size: 1rem;
+  }
+
+  .navbar-toggler {
+    padding: 5px 8px;
+  }
+
+  .car-card .d-flex.gap-2 {
+    flex-direction: column;
+  }
+
+  .car-card .d-flex.gap-2 .btn {
+    width: 100% !important;
+  }
 }
